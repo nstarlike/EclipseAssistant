@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EclipseAssistant
+Bundle-SymbolicName: EclipseAssistant
+Bundle-Version: 1.0.0.202612250000
+Require-Bundle: org.eclipse.swt,
+ org.eclipse.jface
+Automatic-Module-Name: EclipseAssistant
+Bundle-RequiredExecutionEnvironment: JavaSE-21
