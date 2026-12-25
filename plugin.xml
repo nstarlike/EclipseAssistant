@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="org.eclipse.ui.decorators">
+      <decorator
+            adaptable="true"
+            class="eclipseassistant.ResourceDecorator"
+            id="eclipseassistant.resourceDecorator"
+            label="Specified Resource Decorator"
+            lightweight="true"
+            state="true">
+         <description>
+            Colors resources listed in resources.dat red.
+         </description>
+      </decorator>
+   </extension>
+</plugin>
