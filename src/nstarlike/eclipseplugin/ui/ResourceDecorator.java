@@ -1,6 +1,5 @@
-package eclipseassistant;
+package nstarlike.eclipseplugin.ui;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -13,9 +12,10 @@ import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.viewers.IDecoration;
+import org.eclipse.jface.viewers.ILabelProviderListener;
 import org.eclipse.jface.viewers.ILightweightLabelDecorator;
-import org.eclipse.swt.SWT;
 import org.eclipse.swt.graphics.Color;
+import org.eclipse.swt.graphics.RGB;
 import org.eclipse.swt.widgets.Display;
 
 /**
@@ -29,10 +29,7 @@ public class ResourceDecorator implements ILightweightLabelDecorator {
 	private volatile Color textColor;
 
 	public ResourceDecorator() {
-		Display display = Display.getCurrent();
-		textColor = display == null
-				? Display.getDefault().getSystemColor(SWT.COLOR_RED)
-				: display.getSystemColor(SWT.COLOR_RED);
+		textColor = new Color(Display.getDefault(), new RGB(255, 0, 0));
 		reload();
 	}
 
@@ -58,7 +55,7 @@ public class ResourceDecorator implements ILightweightLabelDecorator {
 	/**
 	 * Reloads the resource names so users do not need to restart Eclipse.
 	 */
-	public synchronized void reload() {
+	public void reload() {
 		Set<String> names = new HashSet<>();
 		Path dataFile = findResourceFile();
 		if (dataFile != null) {
@@ -66,7 +63,7 @@ public class ResourceDecorator implements ILightweightLabelDecorator {
 				lines.map(String::trim)
 						.filter(line -> !line.isEmpty() && !line.startsWith("#"))
 						.forEach(names::add);
-			} catch (IOException ignored) {
+			} catch (Exception ignored) {
 				// An unavailable or unreadable data file simply has no decorations.
 			}
 		}
@@ -137,5 +134,17 @@ public class ResourceDecorator implements ILightweightLabelDecorator {
 			// State location is optional and is used only when Eclipse is running.
 		}
 		return null;
+	}
+
+	@Override
+	public void addListener(ILabelProviderListener arg0) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void removeListener(ILabelProviderListener arg0) {
+		// TODO Auto-generated method stub
+		
 	}
 }
